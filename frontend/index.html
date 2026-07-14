@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>QueryForge — NL to SQL Assistant</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">⌁</span>
+    <span class="brand-name">QueryForge</span>
+  </div>
+  <div class="status-row">
+    <span id="statusGemini" class="status-pill status-unknown">Gemini: checking…</span>
+    <span id="statusDb" class="status-pill status-unknown">Database: checking…</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <!-- LEFT: Input panel -->
+  <section class="panel input-panel">
+    <h2 class="panel-title"><span class="num">01</span> Describe what you need</h2>
+    <textarea id="userRequest" placeholder="e.g. Show all employees whose salary is greater than 50000"></textarea>
+
+    <details class="schema-box">
+      <summary>Optional: paste your table schema</summary>
+      <textarea id="schemaInput" placeholder="Table Employee (id INT, name VARCHAR, salary INT, department VARCHAR)"></textarea>
+      <button id="loadSchemaBtn" class="ghost-btn">↻ Load schema from connected database</button>
+    </details>
+
+    <div class="dialect-row">
+      <label for="dialectSelect">Dialect</label>
+      <select id="dialectSelect">
+        <option value="mysql">MySQL</option>
+        <option value="postgresql">PostgreSQL</option>
+      </select>
+    </div>
+
+    <button id="generateBtn" class="primary-btn">Generate SQL →</button>
+    <p id="generateError" class="error-text"></p>
+  </section>
+
+  <!-- RIGHT: Results -->
+  <section class="panel results-panel">
+    <h2 class="panel-title"><span class="num">02</span> Review &amp; choose a query</h2>
+    <p id="ambiguityNote" class="ambiguity-note"></p>
+    <div id="resultsContainer" class="results-container">
+      <div class="empty-state">
+        <p>Your generated queries will appear here.</p>
+        <p class="muted">Each option comes with a plain-language explanation, the tables involved, and a predicted impact.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<section class="panel history-panel">
+  <h2 class="panel-title"><span class="num">03</span> Query history</h2>
+  <button id="refreshHistoryBtn" class="ghost-btn small">↻ Refresh</button>
+  <div id="historyContainer" class="history-container">
+    <p class="muted">No history yet.</p>
+  </div>
+</section>
+
+<div id="execModal" class="modal hidden">
+  <div class="modal-card">
+    <h3>Execution result</h3>
+    <pre id="execResultText"></pre>
+    <button id="closeModalBtn" class="ghost-btn">Close</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
